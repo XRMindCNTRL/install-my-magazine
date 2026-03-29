@@ -114,7 +114,10 @@ const MagazineViewer = () => {
         />
       </div>
 
-      {/* Controls overlay */}
+      {/* Interactive overlay for current page */}
+      <PageOverlayDisplay pageNumber={currentPage} />
+
+
       <div
         className={`fixed inset-x-0 bottom-0 transition-all duration-300 ${
           showControls ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
