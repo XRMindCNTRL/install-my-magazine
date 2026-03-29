@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight, List } from "lucide-react";
+import TableOfContents from "./TableOfContents";
 
 const TOTAL_PAGES = 148;
 
@@ -181,35 +182,11 @@ const MagazineViewer = () => {
 
       {/* Table of contents / page jump overlay */}
       {showToc && (
-        <div
-          className="fixed inset-0 z-50 bg-background/95 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
-          onClick={() => setShowToc(false)}
-        >
-          <div className="max-w-sm mx-auto py-12 px-6" onClick={(e) => e.stopPropagation()}>
-            <h2 className="text-xl font-bold text-accent mb-6 text-center">Jump to Page</h2>
-            <div className="grid grid-cols-5 gap-2">
-              {Array.from({ length: TOTAL_PAGES }, (_, i) => i + 1).map((p) => (
-                <button
-                  key={p}
-                  onClick={() => { goToPage(p); setShowToc(false); }}
-                  className={`h-10 rounded-lg text-sm font-medium transition-colors ${
-                    p === currentPage
-                      ? "bg-accent text-accent-foreground"
-                      : "bg-muted/50 text-foreground/70 hover:bg-muted"
-                  }`}
-                >
-                  {p}
-                </button>
-              ))}
-            </div>
-            <button
-              onClick={() => setShowToc(false)}
-              className="mt-8 w-full py-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Close
-            </button>
-          </div>
-        </div>
+        <TableOfContents
+          currentPage={currentPage}
+          onPageSelect={goToPage}
+          onClose={() => setShowToc(false)}
+        />
       )}
     </div>
   );
