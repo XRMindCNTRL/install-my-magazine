@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight, List } from "lucide-react";
 import TableOfContents from "./TableOfContents";
+import PageOverlayDisplay from "./PageOverlayDisplay";
 
 const TOTAL_PAGES = 148;
 
