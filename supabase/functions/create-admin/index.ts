@@ -19,7 +19,7 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
-    // Create admin user
+    // Try to create user
     const { data: userData, error: createError } = await supabaseAdmin.auth.admin.createUser({
       email,
       password,
@@ -27,18 +27,17 @@ serve(async (req) => {
     });
 
     if (createError) {
-      // User may already exist
       if (createError.message.includes("already been registered")) {
-        // Get user by email
+        // Update existing user's password
         const { data: users } = await supabaseAdmin.auth.admin.listUsers();
         const existingUser = users?.users?.find((u: any) => u.email === email);
         if (existingUser) {
-          // Ensure role exists
+          await supabaseAdmin.auth.admin.updateUserById(existingUser.id, { password });
           await supabaseAdmin.from("user_roles").upsert(
             { user_id: existingUser.id, role: "admin" },
             { onConflict: "user_id,role" }
           );
-          return new Response(JSON.stringify({ success: true, message: "Admin already exists, role ensured" }), {
+          return new Response(JSON.stringify({ success: true, message: "Admin updated" }), {
             headers: { ...corsHeaders, "Content-Type": "application/json" },
           });
         }
@@ -46,13 +45,10 @@ serve(async (req) => {
       throw createError;
     }
 
-    // Assign admin role
-    const { error: roleError } = await supabaseAdmin.from("user_roles").insert({
+    await supabaseAdmin.from("user_roles").insert({
       user_id: userData.user.id,
       role: "admin",
     });
-
-    if (roleError) throw roleError;
 
     return new Response(JSON.stringify({ success: true }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

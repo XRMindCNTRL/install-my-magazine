@@ -9,6 +9,7 @@ interface Overlay {
   website_url: string;
   logo_url: string;
   cta_text: string;
+  rich_content: string;
 }
 
 interface PageOverlayDisplayProps {
@@ -23,27 +24,42 @@ const PageOverlayDisplay = ({ pageNumber }: PageOverlayDisplayProps) => {
   useEffect(() => {
     setDismissed(false);
     setExpanded(null);
-    const fetch = async () => {
+
+    const fetchOverlays = async () => {
       const { data } = await supabase
         .from("page_overlays")
-        .select("id, business_name, description, website_url, logo_url, cta_text")
+        .select("id, business_name, description, website_url, logo_url, cta_text, rich_content" as any)
         .eq("page_number", pageNumber)
         .eq("is_visible", true);
-      setOverlays(data || []);
+      setOverlays((data as any) || []);
     };
-    fetch();
+    fetchOverlays();
+
+    // Realtime subscription for live updates
+    const channel = supabase
+      .channel(`overlays-page-${pageNumber}`)
+      .on("postgres_changes", {
+        event: "*",
+        schema: "public",
+        table: "page_overlays",
+        filter: `page_number=eq.${pageNumber}`,
+      }, () => {
+        fetchOverlays();
+      })
+      .subscribe();
+
+    return () => { supabase.removeChannel(channel); };
   }, [pageNumber]);
 
   if (overlays.length === 0 || dismissed) return null;
 
-  const overlay = overlays[0]; // Show primary overlay
+  const overlay = overlays[0];
 
   return (
     <div className="fixed bottom-24 left-0 right-0 z-40 flex justify-center px-4 pointer-events-none">
       <div className="pointer-events-auto max-w-sm w-full animate-in slide-in-from-bottom-4 fade-in duration-300">
         {expanded === overlay.id ? (
-          /* Expanded card */
-          <div className="bg-card/95 backdrop-blur-md border border-border rounded-2xl p-4 shadow-2xl shadow-black/40">
+          <div className="bg-card/95 backdrop-blur-md border border-border rounded-2xl p-4 shadow-2xl shadow-black/40 max-h-[60vh] overflow-y-auto">
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-3">
                 {overlay.logo_url && (
@@ -62,9 +78,14 @@ const PageOverlayDisplay = ({ pageNumber }: PageOverlayDisplayProps) => {
             </div>
 
             {overlay.description && (
-              <p className="text-xs text-muted-foreground leading-relaxed mb-3">
-                {overlay.description}
-              </p>
+              <p className="text-xs text-muted-foreground leading-relaxed mb-2">{overlay.description}</p>
+            )}
+
+            {overlay.rich_content && (
+              <div
+                className="prose prose-invert prose-xs max-w-none mb-3 text-xs [&_img]:rounded-lg [&_img]:max-h-32"
+                dangerouslySetInnerHTML={{ __html: overlay.rich_content }}
+              />
             )}
 
             <div className="flex items-center gap-2">
@@ -89,7 +110,6 @@ const PageOverlayDisplay = ({ pageNumber }: PageOverlayDisplayProps) => {
             </div>
           </div>
         ) : (
-          /* Collapsed pill */
           <button
             onClick={(e) => { e.stopPropagation(); setExpanded(overlay.id); }}
             className="w-full flex items-center gap-3 bg-card/90 backdrop-blur-md border border-border rounded-2xl px-4 py-3 shadow-lg shadow-black/30 hover:bg-card transition-colors"

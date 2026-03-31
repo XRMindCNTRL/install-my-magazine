@@ -26,6 +26,7 @@ export type Database = {
           page_number: number
           position_x: number | null
           position_y: number | null
+          rich_content: string | null
           updated_at: string
           website_url: string | null
         }
@@ -40,6 +41,7 @@ export type Database = {
           page_number: number
           position_x?: number | null
           position_y?: number | null
+          rich_content?: string | null
           updated_at?: string
           website_url?: string | null
         }
@@ -54,6 +56,7 @@ export type Database = {
           page_number?: number
           position_x?: number | null
           position_y?: number | null
+          rich_content?: string | null
           updated_at?: string
           website_url?: string | null
         }
