@@ -83,7 +83,7 @@ const PageOverlayDisplay = ({ pageNumber }: PageOverlayDisplayProps) => {
 
             {overlay.rich_content && (
               <div
-                className="prose prose-invert prose-xs max-w-none mb-3 text-xs [&_img]:rounded-lg [&_img]:max-h-32"
+                className="prose prose-invert prose-xs max-w-none mb-3 text-xs [&_img]:rounded-lg [&_img]:max-h-32 [&_iframe]:rounded-lg [&_iframe]:w-full [&_iframe]:aspect-video [&_iframe]:border-0"
                 dangerouslySetInnerHTML={{ __html: overlay.rich_content }}
               />
             )}
