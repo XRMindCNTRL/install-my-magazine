@@ -418,15 +418,20 @@ The fully managed ecosystem approach provides the best value when factoring in t
 
 ---
 
-## License
+## Ownership & License
 
-This project is proprietary software developed for Rolling Stoner Magazine. All rights reserved.
+This platform and all associated intellectual property — including source code, design, architecture, database schemas, edge functions, and content management systems — are **fully owned by Rolling Stoner Travel and Tours (Pty) Ltd**. All rights reserved.
 
-© 2025 Rolling Stoner — Higher Society and Culture
+This project was developed and delivered by **Agent QAI Solutions**, a Microsoft Founders Hub AI startup sponsored by Microsoft — a real-world solutions architect, AI engineer, and development agency tasked with providing real-world solutions that address real-world problems.
 
----
+Agent QAI Solutions serves as the solutions provider, architect, and stack management support partner for the brand **Rolling Stoner Travel and Tours (Pty) Ltd**, under a formal agreement between both parties.
 
-<p align="center">
-  <strong>Built with ❤️ using <a href="https://lovable.dev">Lovable</a></strong><br/>
-  <em>Where ideas become software, instantly.</em>
-</p>
+> **Ownership Confirmation:** Rolling Stoner Travel and Tours (Pty) Ltd holds complete and unconditional ownership of this platform, its codebase, all deployed infrastructure, and every digital asset produced under this engagement. This includes full rights to modify, distribute, commercialise, sublicense, or transfer the work in any manner, without restriction.
+
+For complete terms, conditions, and licensing details, please refer to the formal agreements published on the official website.
+
+📅 **Delivered:** 1 April 2026
+
+© 2026 Rolling Stoner Travel and Tours (Pty) Ltd — Higher Society and Culture
+
+Developed by [Agent QAI Solutions](https://agentqai.com) · Microsoft Founders Hub AI Startup · Sponsored by Microsoft
