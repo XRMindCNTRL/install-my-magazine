@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { ChevronLeft, ChevronRight, List } from "lucide-react";
+import { ChevronLeft, ChevronRight, List, ChevronDown } from "lucide-react";
 import TableOfContents from "./TableOfContents";
 import PageOverlayDisplay from "./PageOverlayDisplay";
+import PageContentSection from "./PageContentSection";
 
 const TOTAL_PAGES = 148;
 
@@ -16,11 +17,18 @@ const MagazineViewer = () => {
   const [showToc, setShowToc] = useState(false);
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const controlsTimer = useRef<number | null>(null);
+  const isScrolledDown = useRef(false);
 
   const goToPage = useCallback((page: number) => {
     if (page >= 1 && page <= TOTAL_PAGES) {
       setCurrentPage(page);
+      // Scroll back to top when changing pages
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      isScrolledDown.current = false;
     }
   }, []);
 
@@ -30,7 +38,7 @@ const MagazineViewer = () => {
   // Keyboard navigation
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight" || e.key === " ") {
+      if (e.key === "ArrowRight") {
         e.preventDefault();
         nextPage();
       } else if (e.key === "ArrowLeft") {
@@ -55,7 +63,7 @@ const MagazineViewer = () => {
     };
   }, [showControls, currentPage]);
 
-  // Touch handling for swipe
+  // Touch handling for horizontal swipe (only when at top of scroll)
   const onTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
     touchStartY.current = e.touches[0].clientY;
@@ -64,10 +72,19 @@ const MagazineViewer = () => {
   const onTouchEnd = (e: React.TouchEvent) => {
     const dx = e.changedTouches[0].clientX - touchStartX.current;
     const dy = e.changedTouches[0].clientY - touchStartY.current;
-    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+    const scrollTop = scrollContainerRef.current?.scrollTop || 0;
+
+    // Only allow horizontal swipe if mostly horizontal and near top of scroll
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50 && scrollTop < 20) {
       if (dx < 0) nextPage();
       else prevPage();
     }
+  };
+
+  // Track scroll position
+  const handleScroll = () => {
+    const scrollTop = scrollContainerRef.current?.scrollTop || 0;
+    isScrolledDown.current = scrollTop > 50;
   };
 
   // Preload adjacent pages
@@ -81,8 +98,8 @@ const MagazineViewer = () => {
     });
   }, [currentPage]);
 
-  // Click zones: left third = prev, right third = next, center = toggle controls
-  const handleClick = (e: React.MouseEvent) => {
+  // Tap zones on the image only: left = prev, right = next, center = toggle controls
+  const handleImageClick = (e: React.MouseEvent) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const third = rect.width / 3;
@@ -96,30 +113,61 @@ const MagazineViewer = () => {
     }
   };
 
+  const scrollToContent = () => {
+    if (scrollContainerRef.current) {
+      const viewportHeight = window.innerHeight;
+      scrollContainerRef.current.scrollTo({ top: viewportHeight - 60, behavior: "smooth" });
+    }
+  };
+
   return (
     <div className="fixed inset-0 bg-background select-none">
-      {/* Main page view */}
+      {/* Scrollable container for vertical content */}
       <div
-        className="w-full h-full flex items-center justify-center cursor-pointer"
-        onClick={handleClick}
+        ref={scrollContainerRef}
+        className="w-full h-full overflow-y-auto overflow-x-hidden snap-y"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
+        onScroll={handleScroll}
       >
-        <img
-          key={currentPage}
-          src={getPageUrl(currentPage)}
-          alt={`Page ${currentPage}`}
-          className="max-w-full max-h-full object-contain animate-in fade-in duration-200"
-          draggable={false}
-        />
+        {/* Page image — full viewport height */}
+        <div className="relative w-full min-h-screen flex items-center justify-center">
+          <img
+            key={currentPage}
+            src={getPageUrl(currentPage)}
+            alt={`Page ${currentPage}`}
+            className="max-w-full max-h-screen object-contain animate-in fade-in duration-200 cursor-pointer"
+            draggable={false}
+            onClick={handleImageClick}
+          />
+
+          {/* Scroll down indicator */}
+          <button
+            onClick={scrollToContent}
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-muted-foreground/60 hover:text-accent transition-colors animate-bounce z-30"
+          >
+            <span className="text-[10px] uppercase tracking-widest font-medium">More</span>
+            <ChevronDown className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Extended content area below the page */}
+        <div className="min-h-[50vh] bg-gradient-to-b from-background via-background to-card border-t border-border/20">
+          <div className="max-w-lg mx-auto">
+            <PageContentSection pageNumber={currentPage} />
+          </div>
+
+          {/* Footer spacer */}
+          <div className="h-32" />
+        </div>
       </div>
 
       {/* Interactive overlay for current page */}
       <PageOverlayDisplay pageNumber={currentPage} />
 
-
+      {/* Bottom controls */}
       <div
-        className={`fixed inset-x-0 bottom-0 transition-all duration-300 ${
+        className={`fixed inset-x-0 bottom-0 transition-all duration-300 z-50 ${
           showControls ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
         }`}
       >
@@ -168,7 +216,7 @@ const MagazineViewer = () => {
 
       {/* Top bar with title */}
       <div
-        className={`fixed inset-x-0 top-0 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 transition-all duration-300 z-50 ${
           showControls ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         }`}
       >
@@ -184,7 +232,7 @@ const MagazineViewer = () => {
         </div>
       </div>
 
-      {/* Table of contents / page jump overlay */}
+      {/* Table of contents */}
       {showToc && (
         <TableOfContents
           currentPage={currentPage}
