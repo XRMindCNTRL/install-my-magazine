@@ -406,42 +406,6 @@ The fully managed ecosystem approach provides the best value when factoring in t
 
 ---
 
-## Deployment
-
-### Live URLs
-
-- **Published App:** [https://install-my-magazine.lovable.app](https://install-my-magazine.lovable.app)
-- **Admin Login:** [https://install-my-magazine.lovable.app/admin-login](https://install-my-magazine.lovable.app/admin-login)
-
-### Local Development
-
-```bash
-# Clone the repository
-git clone <repo-url>
-cd <project-directory>
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Run tests
-npm test
-
-# Build for production
-npm run build
-```
-
-### Environment Variables
-
-The following environment variables are required (auto-configured in Lovable Cloud):
-
-| Variable | Description |
-|---|---|
-| `VITE_SUPABASE_URL` | Backend API endpoint |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Public API key for client |
-
 ---
 
 ## Contributing
