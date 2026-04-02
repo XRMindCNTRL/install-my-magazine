@@ -42,6 +42,7 @@
         "@tiptap/extension-text-align": "^3.21.0",
         "@tiptap/extension-text-style": "^3.21.0",
         "@tiptap/extension-underline": "^3.21.0",
+        "@tiptap/extension-youtube": "^3.22.1",
         "@tiptap/pm": "^3.21.0",
         "@tiptap/react": "^3.21.0",
         "@tiptap/starter-kit": "^3.21.0",
@@ -468,6 +469,8 @@
     "@tiptap/extension-text-style": ["@tiptap/extension-text-style@3.22.1", "https://europe-west4-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache/@tiptap/extension-text-style/-/extension-text-style-3.22.1.tgz", { "peerDependencies": { "@tiptap/core": "^3.22.1" } }, "sha512-xtUuqXFRQxJ2C0OIp4MpD+reHrULkZSec+YXbFt4SHHHluK1lquibYbZknbmd9jsagPUcv0hc7zmdkxdz83lfA=="],
 
     "@tiptap/extension-underline": ["@tiptap/extension-underline@3.22.1", "https://europe-west4-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache/@tiptap/extension-underline/-/extension-underline-3.22.1.tgz", { "peerDependencies": { "@tiptap/core": "^3.22.1" } }, "sha512-p8/ErqQInWJbpncBycIggmtCjdrMwHmA3GNhOugo6F4fYfeVxgy7pVb7ZF+ss62d0mpQvEd81pyrzhkBtb0nBg=="],
+
+    "@tiptap/extension-youtube": ["@tiptap/extension-youtube@3.22.1", "https://europe-west4-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache/@tiptap/extension-youtube/-/extension-youtube-3.22.1.tgz", { "peerDependencies": { "@tiptap/core": "^3.22.1" } }, "sha512-TDcql721E+QW16vW/Em4feKxqEFRzlhWkK7zKuTa52BTrJSD8YBqY5CN0Vkd3WRJu7tBFLafwWEmmY8rZQ5PwQ=="],
 
     "@tiptap/extensions": ["@tiptap/extensions@3.22.1", "https://europe-west4-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache/@tiptap/extensions/-/extensions-3.22.1.tgz", { "peerDependencies": { "@tiptap/core": "^3.22.1", "@tiptap/pm": "^3.22.1" } }, "sha512-BKpp371Pl1CVcLRLrWH7PC1I+IsXOhet80+pILqCMlwkJnsVtOOVRr5uCF6rbPP4xK5H/ehkQWmxA8rqpv42aA=="],
 
