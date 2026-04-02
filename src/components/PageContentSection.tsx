@@ -119,7 +119,10 @@ const PageContentSection = ({ pageNumber }: PageContentSectionProps) => {
                 [&_p]:text-muted-foreground [&_p]:leading-relaxed
                 [&_a]:text-accent [&_a]:no-underline [&_a:hover]:underline
                 [&_ul]:text-muted-foreground [&_ol]:text-muted-foreground
-                [&_blockquote]:border-accent/40 [&_blockquote]:text-muted-foreground"
+                [&_blockquote]:border-accent/40 [&_blockquote]:text-muted-foreground
+                [&_iframe]:rounded-2xl [&_iframe]:w-full [&_iframe]:aspect-video [&_iframe]:border-0 [&_iframe]:shadow-lg
+                [&_div[data-vimeo-video]]:rounded-2xl [&_div[data-vimeo-video]]:overflow-hidden [&_div[data-vimeo-video]]:shadow-lg
+                [&_div[data-youtube-video]]:rounded-2xl [&_div[data-youtube-video]]:overflow-hidden [&_div[data-youtube-video]]:shadow-lg"
               dangerouslySetInnerHTML={{ __html: overlay.rich_content }}
             />
           )}
