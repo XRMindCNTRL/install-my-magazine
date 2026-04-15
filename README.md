@@ -420,7 +420,7 @@ The fully managed ecosystem approach provides the best value when factoring in t
 
 ## Ownership & License
 
-This platform and all associated intellectual property — including source code, design, architecture, database schemas, edge functions, and content management systems — are **fully owned by Rolling Stoner Travel and Tours (Pty) Ltd**. All rights reserved.
+This platform and all associated intellectual property — including source code, design, architecture, database schemas, edge functions, and content management systems — are **fully owned by Agent Q AI Solutions (Pty) Ltd**. All rights reserved.
 
 This project was developed and delivered by **Agent QAI Solutions**, a Microsoft Founders Hub AI startup sponsored by Microsoft — a real-world solutions architect, AI engineer, and development agency tasked with providing real-world solutions that address real-world problems.
 
