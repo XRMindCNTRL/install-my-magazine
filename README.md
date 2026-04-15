@@ -426,7 +426,7 @@ This project was developed and delivered by **Agent QAI Solutions**, a Microsoft
 
 Agent QAI Solutions serves as the solutions provider, architect, and stack management support partner for the brand **Rolling Stoner Travel and Tours (Pty) Ltd**, under a formal agreement between both parties.
 
-> **Ownership Confirmation:** Rolling Stoner Travel and Tours (Pty) Ltd holds complete and unconditional ownership of this platform, its codebase, all deployed infrastructure, and every digital asset produced under this engagement. This includes full rights to modify, distribute, commercialise, sublicense, or transfer the work in any manner, without restriction.
+> **Ownership Confirmation:** Agent Q AI Solutions (Pty) Ltd holds complete and unconditional ownership of this platform, its codebase, all deployed infrastructure, and every digital asset produced under this engagement. This includes full rights to modify, distribute, commercialise, sublicense, or transfer the work in any manner, without restriction.
 
 For complete terms, conditions, and licensing details, please refer to the formal agreements published on the official website.
 
